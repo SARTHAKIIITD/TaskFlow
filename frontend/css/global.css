@@ -2,21 +2,35 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+body {
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  color: var(--primary-color);
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-semibold);
+}
+
+p{
+  font-size: var(--font-size-sm);
+  color: var(--tertiary-color);
+}
+
+div{
+  display: flex;
 }
 
 .outer-container{
-  display: flex;
   height: 100vh;
   background-color: var(--secondary-color);
-}
-
-.banner-container{
-  display: flex;
-  width: 65%;
-  background-color: blueviolet;
-}
-
-.authentication-container{
-  display: flex;
-  flex-grow: 1;
 }
