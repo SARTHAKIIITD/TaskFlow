@@ -1,3 +1,9 @@
+:root{
+  /* Padding & spacing */
+  --card-padding: var(--spacing-lg);
+  --box-gap: var(--);
+}
+
 .banner-container{
   flex-direction: column;
   width: 65%;
@@ -5,7 +11,6 @@
   justify-content: center;
   align-items: center;
   background-color: rgb(138, 43, 226);
-  /* box-shadow: inset -50px 0 20px -10px rgba(133, 34, 227, 0.389); */
   background: linear-gradient(
     135deg,
     rgb(138, 43, 226),
@@ -19,6 +24,10 @@
   gap: var(--spacing-xs);
 }
 
+.banner-content p{
+  color: var(--secondary-color);
+}
+
 .auth-container{
   flex-grow: 1;
   align-items: center;
@@ -28,17 +37,81 @@
 .auth-card{
   width: 70%;
   flex-direction: column;
-  border-radius: 8px;
-  padding: 15px;
-  gap: var(--spacing-md);
+  border-radius: var(--corner-radius);
+  padding: var(--card-padding);
+  gap: var(--spacing-lg);
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.auth-card button{
+  min-height: clamp(40px, 3.5vw, 45px);
+  border-radius: var(--corner-radius);
+}
+
+.auth-card input:not([type="checkbox"]){
+  min-height: clamp(40px, 3.5vw, 45px);
 }
 
 .form-heading{
   flex-direction: column;
   align-items: center;
+  gap: var(--spacing-xs);
+}
+
+#login-form{
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.form-group{
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+#login-btn{
+  background: linear-gradient(
+  135deg,
+  rgb(37, 99, 235),
+  rgb(79, 70, 229),
+  rgb(109, 40, 217)
+);
 }
 
 .auth-input-box{
   border: solid black 2px;
+  border-radius: var(--corner-radius);
+}
+
+.auth-extras{
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remember-me-group{
+  gap: var(--spacing-xs);
+}
+
+.divider{
+  align-items: center;
+  /* border: solid black 2px; */
+}
+
+.divider hr{
+  flex: 1;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.other-login{
+  gap: var(--spacing-sm);
+}
+
+.other-login button{
+  flex-grow: 1;
+  background-color: var(--secondary-color);
+  border: 1px solid var(--tertiary-color);
+}
+.signup-prompt{
+  justify-content: center;
 }

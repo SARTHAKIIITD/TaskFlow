@@ -26,6 +26,15 @@ p{
   color: var(--tertiary-color);
 }
 
+span{
+
+}
+
+button{
+  border: none;
+  cursor: pointer;
+}
+
 div{
   display: flex;
 }

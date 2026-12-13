@@ -4,12 +4,12 @@
   --tertiary-color:#807e7e;
 
   /* Font sizes */
-  --font-size-h1: 40px;
-  --font-size-h2: 30px;
-  --font-size-normal: 18px;
-  --font-size-sm: 14px;
+  --font-size-h1: clamp(2rem, 3vw, 2.5rem);
+  --font-size-h2: clamp(1.5rem, 2.2vw, 1.875rem);
+  --font-size-normal: clamp(0.9rem, 1.3vw, 1.125rem);
+  --font-size-sm: clamp(0.75rem, 1vw, 0.875rem);
 
-  /* Spacing */
+  /* Spacing & Padding*/
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 16px;
@@ -22,4 +22,7 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+
+  /* Border Radius */
+  --corner-radius: 5px;
 }
