@@ -1,0 +1,51 @@
+/* Large desktops */
+@media (min-width: 1281px) {
+
+  .banner-container {
+    width: 65%;
+  }
+
+}
+
+/* Laptops */
+@media (min-width: 1025px) and (max-width: 1280px) {
+
+  .banner-container {
+    width: 55%;
+  }
+
+}
+
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  .banner-container {
+    width: 50%;
+  }
+
+}
+
+/* Mobile devices */
+@media (max-width: 767px) {
+
+  .banner-container {
+    display: none;
+  }
+
+  .auth-container{
+    background: linear-gradient(
+    135deg,
+    rgb(138, 43, 226),
+    rgb(91, 33, 182),
+    rgb(49, 27, 96)
+  );
+  overflow: scroll;
+  }
+
+  .auth-card{
+    min-width: 315px;
+    min-height: 548px;
+    overflow: scroll;
+  }
+
+}

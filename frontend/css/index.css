@@ -1,9 +1,11 @@
 :root{
   /* Padding & spacing */
   --card-padding: var(--spacing-lg);
-  --box-gap: var(--);
+  --box-gap: var(--spacing-lg);
+  --within-box-gap: var(--spacing-xs);
 }
 
+/* Banner Container */
 .banner-container{
   flex-direction: column;
   width: 65%;
@@ -19,28 +21,31 @@
   );
 }
 
+/* Banner Content */
 .banner-content{
+  width: 50%;
   flex-direction: column;
+  justify-content: center;
+  /* align-items: center; */
   gap: var(--spacing-xs);
 }
 
-.banner-content p{
-  color: var(--secondary-color);
-}
-
+/* Authentication Container */
 .auth-container{
   flex-grow: 1;
   align-items: center;
   justify-content: center;
 }
 
+/* Login Card */
 .auth-card{
   width: 70%;
   flex-direction: column;
   border-radius: var(--corner-radius);
   padding: var(--card-padding);
-  gap: var(--spacing-lg);
+  gap: var(--box-gap);
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  background-color: var(--secondary-color);
 }
 
 .auth-card button{
@@ -52,24 +57,51 @@
   min-height: clamp(40px, 3.5vw, 45px);
 }
 
+/* form-heading */
 .form-heading{
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: var(--within-box-gap);
 }
 
+/* Login Form */
 #login-form{
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
 }
 
+/* Email and Password Container*/
 .form-group{
   flex-direction: column;
-  gap: var(--spacing-xs);
+  gap: var(--within-box-gap);
 }
 
+/* Login Form Input Container */
+.auth-input-box{
+  align-items: center;
+  border: solid var(--input-border-color) 2px;
+  border-radius: var(--corner-radius);
+  gap: var(--within-box-gap);
+  padding: 0 var(--spacing-sm);
+}
+
+.auth-input-box input{
+  flex-grow: 1;
+}
+
+/* password eye */
+.eye .lucide{
+  color: var(--primary-color);
+}
+
+/* Login button */
 #login-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  gap: var(--spacing-md);
   background: linear-gradient(
   135deg,
   rgb(37, 99, 235),
@@ -78,31 +110,38 @@
 );
 }
 
-.auth-input-box{
-  border: solid black 2px;
-  border-radius: var(--corner-radius);
+#login-btn .lucide{
+  color: var(--secondary-color);
 }
 
+/* Remember me and forget password  */
 .auth-extras{
   align-items: center;
   justify-content: space-between;
+  font-size: var(--font-size-sm);
 }
 
+.auth-extras label{
+  color: var(--tertiary-color);
+}
 .remember-me-group{
-  gap: var(--spacing-xs);
+  gap: var(--within-box-gap);
+  margin: var(--spacing-md) 0;
 }
 
+/* Divider */
 .divider{
   align-items: center;
-  /* border: solid black 2px; */
+  gap: var(--spacing-xs);
 }
 
 .divider hr{
   flex: 1;
   border: none;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--input-border-color);
 }
 
+/* Alternative login options */
 .other-login{
   gap: var(--spacing-sm);
 }
@@ -110,8 +149,10 @@
 .other-login button{
   flex-grow: 1;
   background-color: var(--secondary-color);
-  border: 1px solid var(--tertiary-color);
+  border: 1px solid var(--input-border-color);
 }
+
+/* Dont have an account/signup option */
 .signup-prompt{
   justify-content: center;
 }

@@ -11,6 +11,13 @@ body {
   color: var(--primary-color);
 }
 
+.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  color: var(--tertiary-color);
+}
+
 h1 {
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-bold);
@@ -23,16 +30,34 @@ h2 {
 
 p{
   font-size: var(--font-size-sm);
-  color: var(--tertiary-color);
+  color: var(--secondary-color);
+  align-items: justify;
 }
 
 span{
+  font-size: var(--font-size-sm);
+  color: var(--tertiary-color);
+}
 
+a{
+  color: #2563EB;
+  text-decoration: none;
+}
+
+input{
+  border: none;
+  font-size: var(--font-size-sm);
+}
+
+input:focus{
+  outline: none;
 }
 
 button{
   border: none;
   cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
 }
 
 div{

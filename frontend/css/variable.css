@@ -25,4 +25,7 @@
 
   /* Border Radius */
   --corner-radius: 5px;
+
+  /* Boder Color */
+  --input-border-color: #D1D5DB;
 }
