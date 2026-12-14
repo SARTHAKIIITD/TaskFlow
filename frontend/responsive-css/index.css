@@ -33,17 +33,20 @@
   }
 
   .auth-container{
+    width: 100%;
+    min-height: 100%;
     background: linear-gradient(
     135deg,
     rgb(138, 43, 226),
     rgb(91, 33, 182),
     rgb(49, 27, 96)
   );
+  /* overflow: scroll; */
   }
 
-  .auth-card{
+  /* .auth-card{
     min-width: 315px;
     min-height: 548px;
-  }
+  } */
 
 }
