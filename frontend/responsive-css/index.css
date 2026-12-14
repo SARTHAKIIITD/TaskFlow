@@ -39,13 +39,11 @@
     rgb(91, 33, 182),
     rgb(49, 27, 96)
   );
-  overflow: scroll;
   }
 
   .auth-card{
     min-width: 315px;
     min-height: 548px;
-    overflow: scroll;
   }
 
 }

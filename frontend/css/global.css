@@ -67,4 +67,5 @@ div{
 .outer-container{
   height: 100vh;
   background-color: var(--secondary-color);
+  overflow: scroll;
 }
