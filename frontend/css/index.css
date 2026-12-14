@@ -50,6 +50,8 @@
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
   background-color: var(--secondary-color);
   overflow: scroll;
+
+  animation: cardEntrance 0.6s ease-out;
 }
 
 .auth-card button{
