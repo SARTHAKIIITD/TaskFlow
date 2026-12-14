@@ -1,0 +1,166 @@
+:root{
+  /* Padding & spacing */
+  --card-padding: var(--spacing-lg);
+  --box-gap: var(--spacing-lg);
+  --within-box-gap: var(--spacing-xs);
+}
+
+/* Banner Container */
+.banner-container{
+  flex-direction: column;
+  width: 65%;
+  min-height: 100%;
+  color: var(--secondary-color);
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(138, 43, 226);
+  background: linear-gradient(
+    135deg,
+    rgb(138, 43, 226),
+    rgb(91, 33, 182),
+    rgb(49, 27, 96)
+  );
+}
+
+/* Banner Content */
+.banner-content{
+  width: 50%;
+  flex-direction: column;
+  justify-content: center;
+  /* align-items: center; */
+  gap: var(--spacing-xs);
+}
+
+/* Authentication Container */
+.auth-container{
+  min-height: 100vh;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+/* signup Card */
+.auth-card{
+  max-height: 100%;
+  width: 70%;
+  flex-direction: column;
+  border-radius: var(--corner-radius);
+  padding: var(--card-padding);
+  gap: var(--box-gap);
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  background-color: var(--secondary-color);
+  overflow: scroll;
+
+  animation: cardEntrance 0.6s ease-out;
+}
+
+.auth-card button{
+  min-height: clamp(40px, 3.5vw, 45px);
+  border-radius: var(--corner-radius);
+}
+
+.auth-card input:not([type="checkbox"]){
+  min-height: clamp(40px, 3.5vw, 45px);
+}
+
+/* form-heading */
+.form-heading{
+  flex-direction: column;
+  align-items: center;
+  gap: var(--within-box-gap);
+}
+
+/* signup Form */
+#signup-form{
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Email and Password Container*/
+.form-group{
+  flex-direction: column;
+  gap: var(--within-box-gap);
+}
+
+/* signup Form Input Container */
+.auth-input-box{
+  align-items: center;
+  border: solid var(--input-border-color) 2px;
+  border-radius: var(--corner-radius);
+  gap: var(--within-box-gap);
+  padding: 0 var(--spacing-sm);
+}
+
+.auth-input-box input{
+  flex-grow: 1;
+}
+
+/* password eye */
+.eye .lucide{
+  color: var(--primary-color);
+}
+
+/* signup button */
+#signup-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-color);
+  gap: var(--spacing-md);
+  background: linear-gradient(
+  135deg,
+  rgb(37, 99, 235),
+  rgb(79, 70, 229),
+  rgb(109, 40, 217)
+);
+}
+
+#signup-btn .lucide{
+  color: var(--secondary-color);
+}
+
+/* Remember me and forget password  */
+.auth-extras{
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+}
+
+/* Terms and condition */
+.auth-extras label{
+  color: var(--tertiary-color);
+}
+
+.tc-group{
+  gap: var(--within-box-gap);
+  margin: var(--spacing-md) 0;
+}
+
+/* Divider */
+.divider{
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.divider hr{
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--input-border-color);
+}
+
+/* Alternative signup options */
+.other-signup{
+  gap: var(--spacing-sm);
+}
+
+.other-signup button{
+  flex-grow: 1;
+  background-color: var(--secondary-color);
+  border: 1px solid var(--input-border-color);
+}
+
+/* Dont have an account/signup option */
+.login-prompt{
+  justify-content: center;
+}
