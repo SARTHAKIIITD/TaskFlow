@@ -1,0 +1,93 @@
+.lucide {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+  margin: 3px 0;
+  color: var(--primary-color);
+}
+
+header{
+  min-width: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--secondary-color);
+  border-right: 1px solid var(--input-border-color);
+  padding: 8px;
+  transition: min-width 0.3s ease-in-out;
+}
+
+.logo-nav-container{
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Logo + Chevron */
+.logo-container{
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.inner-logo-container{
+  align-items: center;
+}
+
+.logo-container button{
+  background-color: var(--secondary-color);
+}
+
+ul{
+  display: flex;
+  font-size: 15px;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* li{
+  display: flex;
+  align-items: center;
+} */
+
+li button{
+  display: flex;
+  width: 100%;
+  font: inherit;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 4px 8px;
+  border-radius: 7px;
+  background-color: var(--secondary-color);
+}
+
+li button:hover{
+  background-color: var(--hover-btn-color);
+}
+
+.profile-container button{
+  display: flex;
+  width: 100%;
+  font: inherit;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 16px;
+  border-radius: 7px;
+  background-color: var(--secondary-color);
+}
+
+.profile-container button:hover{
+  background-color: var(--hover-btn-color);
+}
+
+.sided-btn{
+  display: none;
+}
+
+header.sided-bar{
+  min-width: 20px;
+}
+
+.workspace{
+  flex-grow: 1;
+  background-color: #f2eaff;
+}

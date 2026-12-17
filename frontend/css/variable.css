@@ -28,4 +28,9 @@
 
   /* Boder Color */
   --input-border-color: #D1D5DB;
+
+  /* Dashboard */
+  --sidebar-color: #FFFFFF;
+  --hover-btn-color: rgb(215, 215, 215);
+  
 }
