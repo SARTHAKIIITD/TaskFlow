@@ -38,7 +38,7 @@
           <ul>
             <!-- Dashboard -->
             <li>
-              <button>  
+              <button id="dash-btn">  
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid preview-icon"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                 <div class="btn-title">Dashboard</div>
               </button>
@@ -80,14 +80,20 @@
       </div>
     </header>
 
+    <!-- workspace -->
     <div class="workspace">
+
+      <!-- heading of the page -->
       <div class="heading">
         <h1>Kanban board</h1>
       </div>
 
+      <!-- inner workspace -->
       <div class="inner-workspace">
 
-        <section>
+        <!-- kanban-board/ Dashboard -->
+      <section id="kanban-board">
+
         <!-- todo -->
         <div class="board-items">
           <h2>todo</h2>
@@ -96,10 +102,10 @@
               <h3>Task 1</h3>
               <span>June 13</span>
               <h4>high</h4>
-            </div>
-            
+            </div> 
           </div>
         </div>
+
         <!-- in progress -->
         <div class="board-items">
           <h2>in progress</h2>
@@ -112,6 +118,7 @@
             
           </div>
         </div>
+
         <!-- done -->
         <div class="board-items">
           <h2>done</h2>
@@ -123,13 +130,19 @@
             </div>
           </div>
         </div>
+      </section>
 
-         </section>
       </div>
     </div>
   </div>
 
   <script>
+    // initial display
+    document.querySelectorAll('section').forEach((element) => {
+      element.classList.add('rmv-display');
+    });
+    document.querySelector('#kanban-board').classList.remove('rmv-display');
+
     document.querySelector('#use-it').addEventListener('click', () => {
       document.querySelector('header').classList.toggle('sided-bar');
       document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
@@ -140,6 +153,17 @@
 
     document.querySelector('#profile-btn').addEventListener('click', () => {
       document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
+    });
+
+    // Navigation bar buttons
+    document.querySelector('header nav button').addEventListener('click', (event) => {
+      document.querySelectorAll('section').forEach((page) => {
+          page.classList.add('rmv-display');
+      });
+      if(event.currentTarget.id === 'dash-btn') {
+          document.querySelector('#kanban-board').classList.remove('rmv-display');
+      }
+      
     });
   </script>
 </body>
