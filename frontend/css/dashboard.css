@@ -64,9 +64,24 @@ li button:hover{
   background-color: var(--hover-btn-color);
 }
 
-.profile-container button{
+.profile-container{
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  z-index: 1;
+}
+
+.inner-profile-container{
+  flex-direction: column;
+  border-radius: 7px;
+}
+
+.hidden-inner-profile-container{
+  display: none;
+}
+
+#profile-btn{
   display: flex;
-  width: 100%;
+  /* width: 100%; */
   font: inherit;
   align-items: center;
   gap: var(--spacing-sm);
@@ -75,7 +90,7 @@ li button:hover{
   background-color: var(--secondary-color);
 }
 
-.profile-container button:hover{
+#profile-btn:hover{
   background-color: var(--hover-btn-color);
 }
 
@@ -85,9 +100,4 @@ li button:hover{
 
 header.sided-bar{
   min-width: 20px;
-}
-
-.workspace{
-  flex-grow: 1;
-  background-color: #f2eaff;
 }

@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../css/variable.css">
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/workspace.css">
   <link rel="stylesheet" href="../responsive-css/dashboard.css">
 </head>
 <body>
@@ -65,7 +66,14 @@
 
       <!-- Profile -->
       <div class="profile-container">
-        <button>
+
+        <div class="inner-profile-container">
+          name
+          <button>setting</button>
+          <button>help</button>
+          <button>logout</button>
+        </div>
+        <button id="profile-btn">
         <div class="profile-logo">P</div>
         <div class="btn-title">Profile</div>
         </button>
@@ -73,16 +81,65 @@
     </header>
 
     <div class="workspace">
+      <div class="heading">
+        <h1>Kanban board</h1>
+      </div>
 
+      <div class="inner-workspace">
+
+        <section>
+        <!-- todo -->
+        <div class="board-items">
+          <h2>todo</h2>
+          <div class="item-container">
+            <div class="board-card">
+              <h3>Task 1</h3>
+              <span>June 13</span>
+              <h4>high</h4>
+            </div>
+            
+          </div>
+        </div>
+        <!-- in progress -->
+        <div class="board-items">
+          <h2>in progress</h2>
+          <div class="item-container">
+            <div class="board-card">
+              <h3>Task 1</h3>
+              <span>June 13</span>
+              <h4>high</h4>
+            </div>
+            
+          </div>
+        </div>
+        <!-- done -->
+        <div class="board-items">
+          <h2>done</h2>
+          <div class="item-container">
+            <div class="board-card">
+              <h3>Task 1</h3>
+              <span>June 13</span>
+              <h4>high</h4>
+            </div>
+          </div>
+        </div>
+
+         </section>
+      </div>
     </div>
   </div>
 
   <script>
     document.querySelector('#use-it').addEventListener('click', () => {
       document.querySelector('header').classList.toggle('sided-bar');
+      document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
       document.querySelectorAll('.btn-title').forEach((element) => {
         element.classList.toggle('sided-btn');
       });
+    });
+
+    document.querySelector('#profile-btn').addEventListener('click', () => {
+      document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
     });
   </script>
 </body>
