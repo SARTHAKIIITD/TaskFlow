@@ -5,10 +5,14 @@
   background-color: #f2eaff;
 }
 
+.inner-workspace{
+  flex-grow: 1;
+}
+
 section{
   display: flex;
   width: 100%;
-  /* height: 100%; */
+  position: relative;
 }
 
 .rmv-display{
@@ -17,6 +21,7 @@ section{
 
 .heading{
   padding-left: var(--spacing-lg);
+  backdrop-filter: blur(4px);
   /* background-color: var(--secondary-color); */
 }
 
@@ -34,13 +39,22 @@ section{
   /* background-color: var(--secondary-color); */
 }
 
+.board-items h2{
+  display: flex;
+  justify-content: space-between;
+}
+
+.board-items h2 button{
+  height: 100%;
+  width: 25px;
+  background-color: transparent;
+}
 .item-container{
   flex-grow: 1;
   gap: var(--spacing-md);
   flex-direction: column;
   border-radius: 7px;
   padding: var(--spacing-md);
-  /* margin: var(--spacing-lg); */
   overflow: auto;
   background-color: var(--secondary-color);;
 }
@@ -50,5 +64,98 @@ section{
   padding: 7px 10px;
   gap: var(--spacing-lg);
   border-radius: 7px;
-  background-color: rgba(255, 0, 0, 0.2);
+  background-color: #f2edfa;
+
+  animation: cardEntrance 0.6s ease-out;
+}
+
+.add-to-board{
+  display: none;
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(51, 67, 90, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.add-to-board form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* ===========todo list============= */
+#todo-list{
+  justify-content: center;
+}
+
+.list-container{
+  flex-direction: column;
+  min-width: 600px;
+  max-height: 700px;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  border-radius: 7px;
+  background-color: var(--secondary-color);
+}
+
+.list-container button{
+  background-color: transparent;
+}
+
+.list-heading{
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-item-container{
+  flex-direction: column;
+  gap: var(--spacing-md);
+  overflow: auto;
+}
+
+.list-card{
+  justify-content: space-between;
+  min-height: 70px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--input-border-color);
+  border-radius: 7px;
+  background-color: #F3F4F6;
+
+  animation: cardEntrance 0.3s ease-out;
+}
+
+.card-info{
+  gap: var(--spacing-xs);
+}
+
+.card-ops{
+  gap: var(--spacing-xs);
+}
+
+.add-to-list{
+  display: none;
+  position: absolute;
+  top: 30%;
+  left: 40%;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(51, 67, 90, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+.add-to-list form{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.show-display{
+  display: flex;
 }
