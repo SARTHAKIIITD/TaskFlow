@@ -72,9 +72,10 @@ div{
 }
 
 .outer-container{
-  height: 100vh;
+  min-height: 100vh;
+  min-width: 100vw;
   background-color: var(--secondary-color);
-  overflow: scroll;
+  position: fixed;
 }
 
 @keyframes cardEntrance {
