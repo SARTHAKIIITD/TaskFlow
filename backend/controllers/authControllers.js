@@ -2,6 +2,8 @@ const User = require('../models/user');
 const userRepo = require('../repositries/userRepo');
 const bcrypt = require('bcrypt');
 
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const signup = async(req, res) => {
   const {name, email, password, rePassword, termCondt} = req.body;
 
@@ -23,7 +25,6 @@ const signup = async(req, res) => {
   }
 
   // Check Valid Email Address
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
    if (!emailRegex.test(email.trim())) {
     return res.status(400).json({
       message: 'Enter a valid email'
@@ -74,9 +75,68 @@ const signup = async(req, res) => {
       });
     }
   );
+};
+
+// Login
+const login = (req, res) => {
+  const{email, password} = req.body;
+
+  // Check Empty Inputs
+  if(
+    !email.trim() ||
+    !password.trim()
+  ){
+    return res.status(400).json({
+      message : 'All the fields are required to be filled'
+    });
+  }
+
+  // Check Valid Email Address
+   if (!emailRegex.test(email.trim())) {
+    return res.status(400).json({
+      message: 'Enter a valid email'
+    });
+  }
+
+  userRepo.fetchUser(email, 
+    async(err, result) => {
+      if(err){
+        return res.status(400).json({
+          message : `Something went wrong`
+        });
+      }
+
+      if(result.length == 0){
+        return res.status(400).json({
+          message : `Check your email`
+        });
+      }
+
+      // Authenticating user using password
+      const isMatch = await bcrypt.compare(password, result[0].password);
+
+      if(!isMatch){
+        return res.status(400).json({
+          message: 'incorrect password'
+        });
+      }
+
+      // Send User details
+      const user = result[0];
+      delete user.password;
+      delete user.role;
+
+      return res.status(200).json({
+        message : 'Login Successfull',
+        user: user
+      });
+    }
+  );
+
 
 };
 
 module.exports = {
   signup,
+  login,
 };

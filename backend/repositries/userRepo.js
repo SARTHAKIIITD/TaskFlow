@@ -1,5 +1,6 @@
 const db = require('../config/db');
 
+//  Insert User
 const insertUser = (
   user,
   callback
@@ -18,6 +19,25 @@ const insertUser = (
   );
 };
 
+// Check User Credentials
+const fetchUser = (
+  email,
+  callback
+) => {
+  const sql = `
+  SELECT * FROM users
+  WHERE email = ?`;
+
+  db.query(
+    sql,
+    [email],
+    (err, result) => {
+      callback(err, result);
+    }
+  );
+};
+
 module.exports = {
   insertUser,
+  fetchUser,
 };
