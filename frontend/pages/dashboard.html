@@ -194,12 +194,13 @@
           </div>
         </div>
 
+        <!-- Add New Element to the List Form -->
         <div class="add-to-list">
           <h3>Add New Item</h3>
 
           <!-- Form -->
           <form>
-            <input type="text" id="item-name" placeholder="Enter new task">
+            <input type="text" id="list-item-name" placeholder="Enter new todo">
             <div class="add-frm-btns">
               <button id="list-add-item-btn">Add</button>
               <button id="list-cancel-btn">Cancel</button>
@@ -274,25 +275,29 @@
     });
     
 
-    // ADD item to Todo List
+    // Pop Outs List Add form
     document.querySelector('#list-add-btn').addEventListener('click', () => {
       document.querySelector('.add-to-list').classList.add('show-display');
     });
 
-    document.querySelector('#list-add-item-btn').addEventListener('click', (e) => {
-      e.preventDefault();
-      const nameListTask = document.querySelector('.add-to-list form input').value;
+    // Poped Out Form
+    // document.querySelector('#list-add-item-btn').addEventListener('click', (e) => {
+    //   e.preventDefault();
+    //   const nameListTask = document.querySelector('.add-to-list form input').value;
 
-      document.querySelector('.add-to-list form').reset();
-      document.querySelector('.add-to-list').classList.remove('show-display');
-    });
+    //   document.querySelector('.add-to-list form').reset();
+    //   document.querySelector('.add-to-list').classList.remove('show-display');
+    // });
 
     // Cancel Button
     document.querySelector('#list-cancel-btn').addEventListener('click', (e) => {
       e.preventDefault();
-       document.querySelector('.add-to-list').classList.remove('show-display');
+      document.querySelector('.add-to-list form').reset();
+      document.querySelector('.add-to-list').classList.remove('show-display');
     });
-
   </script>
+
+  <script src="../js/sidebar.js"></script>
+  <script src="../js/todo.js"></script>
 </body>
 </html>

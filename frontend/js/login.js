@@ -43,11 +43,10 @@ document.querySelector('#login-btn').addEventListener('click', async(e) => {
       throw new Error(data.message || 'Unable to create account');
     }
 
-    // document.querySelector('#login-form').reset();
-    console.log('ok!');
-    // window.location.href = '/';
-    alert(data.message);
+    document.querySelector('#login-form').reset();
 
+    localStorage.setItem('user',JSON.stringify(data.user));
+    window.location.href = '/dashboard';
   }
    catch(err){
     console.error(`Unable to send data \n ${err}`);
