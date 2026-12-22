@@ -1,4 +1,4 @@
-const user = JSON.parse(localStorage.getItem("user"));
+// const user = JSON.parse(localStorage.getItem("user"));
 
 // Get todo
 const getTodo = async() => {
@@ -16,15 +16,44 @@ const getTodo = async() => {
       alert(data.message || 'Unable to get Todo');
       throw new Error(data.message || 'Unable to get Todo');
     }
+    localStorage.setItem('todo', JSON.stringify(data.todo));
   }catch(err){
     console.error(`Unable to get Todo list \n ${err}`);
   }
 };
 
 // Display todo
-const displayTodo = (refresh = True) => {
-  const todo = JSON.stringify(localStorage.getItem('todo'));
+const displayTodo =  async (refresh = true) => {
+
+  if(refresh == true) await getTodo();
+  const todo = JSON.parse(localStorage.getItem('todo')) || [];
+  const listItemContainer = document.querySelector('.list-item-container');
+
+  listItemContainer.innerHTML = ``;
+  if(todo.length == 0){
+    return;
+  }
+
+  for(i = 0; i < todo.length; i++){
+    listItemContainer.innerHTML += `
+    <div class="list-card" data-id = "todo-"+"${todo[i].id}">
+            <!-- Card information -->
+            <div class="card-info">
+              <input type="checkbox" data-id = "todo-"+"${todo[i].id} ${todo[i].status ? 'checked' : ''}>
+              <div class="card-name">${todo[i].name}</div>
+            </div>
+
+            <!-- Edit and Delete a Card -->
+            <div class="card-ops">
+              <button data-id = "todo-"+"${todo[i].id}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
+              <button data-id = "todo-"+"${todo[i].id}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+            </div>
+          </div>
+    `;
+  }
 };
+
+displayTodo();
 
 // Add New Item to the Todo list
 document.querySelector('#list-add-item-btn').addEventListener('click', async(e) => {
@@ -60,4 +89,6 @@ document.querySelector('#list-add-item-btn').addEventListener('click', async(e) 
   }catch(err){
     console.error(`Unable to send data \n ${err}`);
   }
+
+  displayTodo();
 });
