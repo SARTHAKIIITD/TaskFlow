@@ -52,7 +52,7 @@ const removeItem = (itemId, callback) => {
 // Mark complete or incomplete
 const toggleItem = (itemId, status, callback) => {
   const sql = `
-  UPDATE todos
+  UPDATE todo
   SET status = ?
   WHERE 
   id = ? 

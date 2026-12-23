@@ -39,7 +39,7 @@ const displayTodo =  async (refresh = true) => {
     <div class="list-card" data-id = "todo-${todo[i].id}">
             <!-- Card information -->
             <div class="card-info">
-              <input type="checkbox" data-id = "todo-${todo[i].id}" ${todo[i].status ? 'checked' : ''}>
+              <input type="checkbox" class = "list-check-btn" data-id = "todo-${todo[i].id}" ${todo[i].status ? 'checked' : ''}>
               <div class="card-name">${todo[i].name}</div>
             </div>
 
@@ -101,7 +101,6 @@ document.querySelector('.list-item-container').addEventListener('click', async(e
   if (!btn) return;
 
   const id = Number(btn.dataset.id.replace('todo-', ''));
-  console.log(id);
 
   try{
 
@@ -121,5 +120,45 @@ document.querySelector('.list-item-container').addEventListener('click', async(e
     displayTodo();
   }catch(err){
     console.error(`Unable to send delete request\n ${err}`);
+  }
+});
+
+// Edit List Item
+document.querySelector('.list-item-container').addEventListener('click', async(e) => {
+  const btn = e.target.closest('.list-edit-btn');
+
+  if(!btn) return;
+
+  const id = Number(btn.dataset.id.replace('todo-', ''));
+});
+
+// Checkbox 
+document.querySelector('.list-item-container').addEventListener('change', async(e) => {
+  const btn = e.target.closest('.list-check-btn');
+  if(!btn) return;
+
+  const id = Number(btn.dataset.id.replace('todo-', ''));
+  const status = btn.checked;
+
+  try{
+    const response = await fetch(
+      `/todo/patch/${id}`,
+      {
+        method: 'PATCH',
+        headers: {
+          "Content-Type": 'application/json'
+        },
+        body: JSON.stringify({status})
+      }
+    );
+
+    const data = await response.json();
+    if(!response.ok){
+      alert(data.message || 'Something went wrong');
+      throw new Error(data.message || 'Something went wrong');
+    }
+
+  }catch(err){
+    console.error(`Unable to change item status\n ${err}`);
   }
 });
