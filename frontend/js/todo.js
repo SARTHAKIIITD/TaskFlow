@@ -45,7 +45,7 @@ const displayTodo =  async (refresh = true) => {
 
             <!-- Edit and Delete a Card -->
             <div class="card-ops">
-              <button class="list-edit-btn" data-id = "todo-${todo[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
+               <button class="list-edit-btn" data-id = "todo-${todo[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
               <button class="list-rmv-btn" data-id = "todo-${todo[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
             </div>
           </div>
@@ -123,15 +123,6 @@ document.querySelector('.list-item-container').addEventListener('click', async(e
   }
 });
 
-// Edit List Item
-document.querySelector('.list-item-container').addEventListener('click', async(e) => {
-  const btn = e.target.closest('.list-edit-btn');
-
-  if(!btn) return;
-
-  const id = Number(btn.dataset.id.replace('todo-', ''));
-});
-
 // Checkbox 
 document.querySelector('.list-item-container').addEventListener('change', async(e) => {
   const btn = e.target.closest('.list-check-btn');
@@ -161,4 +152,67 @@ document.querySelector('.list-item-container').addEventListener('change', async(
   }catch(err){
     console.error(`Unable to change item status\n ${err}`);
   }
+});
+
+// Edit List Item Name
+document.querySelector('.list-item-container').addEventListener('click', (e) => {
+  const btn = e.target.closest('.list-edit-btn');
+  if(!btn) return;
+
+  const divId = btn.dataset.id;
+  const id = Number(btn.dataset.id.replace('todo-', ''));
+
+  const card = document.querySelector(`.list-card[data-id = "${divId}"]`);
+  const prevName = card.querySelector('.card-name').textContent;
+  card.innerHTML = `
+  <!-- Card information -->
+            <div class="card-info">
+              <input type="checkbox" class = "list-check-btn" data-id="${divId}">
+              <div class="card-name">
+              <input type="text" value="${prevName}"> 
+              </div>
+            </div>
+
+            <!-- Edit and Delete a Card -->
+            <div class="card-ops">
+              <button class="list-edit-btn" data-id="${divId}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check preview-icon"><path d="M20 6 9 17l-5-5"/></svg></button>
+              <button class="list-rmv-btn" data-id="${divId}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+            </div>
+  `;
+
+  const input = card.querySelector('.card-name input');
+  input.focus();
+  input.select();
+
+  document.querySelector('.list-item-container').addEventListener('click' ,async() => {
+    const newName = input.value.trim();
+    if(prevName == newName){
+      displayTodo(false);
+      return;
+    }
+
+    try{
+      const response = await fetch(
+        `/todo/patch/item/${id}`,
+        {
+          method: 'PATCH',
+          headers:{
+            "Content-Type": 'application/json'
+          },
+          body: JSON.stringify({
+            newName
+          })
+        }
+      );
+      const data = await response.json();
+      if(!response.ok){
+        alert(data.message || 'Cannot change name');
+      throw new Error(data.message || 'Cannot change name');
+      }
+      displayTodo();
+    }catch(err){
+      console.error(`Unable to change item name\n ${err}`);
+      displayTodo(false);
+    }
+  });
 });
