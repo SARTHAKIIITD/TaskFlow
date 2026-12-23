@@ -40,7 +40,7 @@ const displayTodo =  async (refresh = true) => {
             <!-- Card information -->
             <div class="card-info">
               <input type="checkbox" class = "list-check-btn" data-id = "todo-${todo[i].id}" ${todo[i].status ? 'checked' : ''}>
-              <div class="card-name">${todo[i].name}</div>
+              <div class="card-name" style="${todo[i].status ? 'text-decoration: line-through;' : ''}">${todo[i].name}</div>
             </div>
 
             <!-- Edit and Delete a Card -->
@@ -148,7 +148,7 @@ document.querySelector('.list-item-container').addEventListener('change', async(
       alert(data.message || 'Something went wrong');
       throw new Error(data.message || 'Something went wrong');
     }
-
+    displayTodo();
   }catch(err){
     console.error(`Unable to change item status\n ${err}`);
   }
