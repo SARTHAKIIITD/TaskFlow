@@ -36,17 +36,17 @@ const displayTodo =  async (refresh = true) => {
 
   for(i = 0; i < todo.length; i++){
     listItemContainer.innerHTML += `
-    <div class="list-card" data-id = "todo-"+"${todo[i].id}">
+    <div class="list-card" data-id = "todo-${todo[i].id}">
             <!-- Card information -->
             <div class="card-info">
-              <input type="checkbox" data-id = "todo-"+"${todo[i].id} ${todo[i].status ? 'checked' : ''}>
+              <input type="checkbox" data-id = "todo-${todo[i].id}" ${todo[i].status ? 'checked' : ''}>
               <div class="card-name">${todo[i].name}</div>
             </div>
 
             <!-- Edit and Delete a Card -->
             <div class="card-ops">
-              <button data-id = "todo-"+"${todo[i].id}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
-              <button data-id = "todo-"+"${todo[i].id}><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              <button class="list-edit-btn" data-id = "todo-${todo[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil preview-icon"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg></button>
+              <button class="list-rmv-btn" data-id = "todo-${todo[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
             </div>
           </div>
     `;
@@ -91,4 +91,35 @@ document.querySelector('#list-add-item-btn').addEventListener('click', async(e) 
   }
 
   displayTodo();
+});
+
+// Delete List Item
+document.querySelector('.list-item-container').addEventListener('click', async(e) => {
+
+  const btn = e.target.closest('.list-rmv-btn');
+
+  if (!btn) return;
+
+  const id = Number(btn.dataset.id.replace('todo-', ''));
+  console.log(id);
+
+  try{
+
+    const response = await fetch(
+      `todo/delete/${id}`,
+      {
+        method: "DELETE"
+      }
+    );
+    
+    const data = await response.json();
+
+    if(!response.ok){
+      alert(data.message || 'Unable to add Todo');
+      throw new Error(data.message || 'Unable to add Todo');
+    }
+    displayTodo();
+  }catch(err){
+    console.error(`Unable to send delete request\n ${err}`);
+  }
 });
