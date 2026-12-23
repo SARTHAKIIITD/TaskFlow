@@ -54,7 +54,7 @@ document.querySelector('#signup-btn').addEventListener('click', async(e) => {
   try{
     // Seding API call to backend
     const response = await fetch(
-      `auth/signup`,
+      `/auth/signup`,
       {
         method: 'POST',
         headers:{

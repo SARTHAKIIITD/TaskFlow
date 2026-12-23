@@ -26,7 +26,7 @@ document.querySelector('#login-btn').addEventListener('click', async(e) => {
 
   try{
     const response = await fetch(
-      `auth/login`,
+      `/auth/login`,
       {
         method : 'POST',
         headers:{

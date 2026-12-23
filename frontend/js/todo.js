@@ -4,7 +4,7 @@
 const getTodo = async() => {
   try{
     const response = await fetch(
-      `todo/get/${user.id}`,
+      `/todo/get/${user.id}`,
       {
         method: 'GET'
       }
@@ -69,7 +69,7 @@ document.querySelector('#list-add-item-btn').addEventListener('click', async(e) 
   };
   try{
     const response = await fetch(
-      `todo/insert/${user.id}`,
+      `/todo/insert/${user.id}`,
       {
         method: 'POST',
         headers:{
@@ -105,7 +105,7 @@ document.querySelector('.list-item-container').addEventListener('click', async(e
   try{
 
     const response = await fetch(
-      `todo/delete/${id}`,
+      `/todo/delete/${id}`,
       {
         method: "DELETE"
       }
