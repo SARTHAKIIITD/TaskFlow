@@ -30,6 +30,7 @@ section{
   padding: 0 var(--spacing-lg);
 }
 
+/* Kanban board */
 .board-items{
   height: 700px;
   min-height: 700px;
@@ -65,8 +66,25 @@ section{
   gap: var(--spacing-lg);
   border-radius: 7px;
   background-color: #f2edfa;
+  cursor: grab;
+  user-select: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 
   animation: cardEntrance 0.6s ease-out;
+}
+
+.board-card:active {
+  cursor: grabbing;
+}
+
+.board-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.item-container.drag-over {
+  background-color: #e5ddf2;
+  border: 2px dashed #9370db;
 }
 
 .add-to-board{

@@ -95,12 +95,12 @@
       <section id="kanban-board">
 
         <!-- todo -->
-        <div class="board-items">
+        <div class="board-items" id="todo-board">
           <h2>todo 
             <button id="add-kanban-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
           </h2>
           <div class="item-container">
-            <div class="board-card">
+            <div class="board-card" draggable="true">
               <h3>Task 1</h3>
               <h4>high</h4>
             </div> 
@@ -108,10 +108,10 @@
         </div>
 
         <!-- in progress -->
-        <div class="board-items">
+        <div class="board-items" id="inprogress-board">
           <h2>in progress</h2>
           <div class="item-container">
-            <div class="board-card">
+            <div class="board-card" draggable="true">
               <h3>Task 1</h3>
               <h4>high</h4>
             </div>
@@ -120,10 +120,10 @@
         </div>
 
         <!-- done -->
-        <div class="board-items">
+        <div class="board-items" id="done-board">
           <h2>done</h2>
           <div class="item-container">
-            <div class="board-card">
+            <div class="board-card" draggable="true">
               <h3>Task 1</h3>
               <h4>high</h4>
             </div>
@@ -259,15 +259,7 @@
       document.querySelector('.add-to-board').classList.add('show-display');
     });
 
-    document.querySelector('#board-add-btn').addEventListener('click', (e) => {
-      e.preventDefault();
-      const nameBoardTask = document.querySelector('#item-name').value;
-      const priority = document.querySelector('.add-to-board input[name="priority"]:checked')?.value;
-
-      document.querySelector('.add-to-board form').reset();
-
-      document.querySelector('.add-to-board').classList.remove('show-display');
-    });
+    
 
     // Cancel Button
     document.querySelector('#board-cancel-btn').addEventListener('click', (e) => {
@@ -275,7 +267,7 @@
        document.querySelector('.add-to-board').classList.remove('show-display');
     });
     
-
+    // For TODO List
     // Pop Outs List Add form
     document.querySelector('#list-add-btn').addEventListener('click', () => {
       document.querySelector('.add-to-list').classList.add('show-display');
@@ -299,6 +291,7 @@
   </script>
 
   <script src="../js/sidebar.js"></script>
+  <script src="../js/kanban.js"></script>
   <script src="../js/todo.js"></script>
 </body>
 </html>
