@@ -73,6 +73,13 @@ section{
   animation: cardEntrance 0.6s ease-out;
 }
 
+.card-heading{
+  justify-content: space-between;
+}
+
+.card-heading button{
+  background-color: transparent;
+}
 .board-card:active {
   cursor: grabbing;
 }

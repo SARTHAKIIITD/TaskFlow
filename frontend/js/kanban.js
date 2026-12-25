@@ -52,9 +52,9 @@ document.querySelectorAll('.item-container').forEach((container) => {
       // Get destination board ID
       destinationBoardId = container.closest('.board-items').id;
 
-      console.log("Card ID:", cardId);
-      console.log("Initial Board ID:", initialBoardId);
-      console.log("Destination Board ID:", destinationBoardId);
+      // console.log("Card ID:", cardId);
+      // console.log("Initial Board ID:", initialBoardId);
+      // console.log("Destination Board ID:", destinationBoardId);
 
       changeStatus(cardId, initialBoardId, destinationBoardId);
       
@@ -133,7 +133,10 @@ const displayBoard = (refresh = true) => {
     if(boards[i].status == "todo"){
       todoBoard.querySelector('.item-container').innerHTML += `
       <div class="board-card" draggable="true" data-id = "kan-${boards[i].id}">
+              <div class = "card-heading">
               <h3>${boards[i].name}</h3>
+              <button class = "board-card-del" data-id = "kan-${boards[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
               <h4>${boards[i].priority}</h4>
             </div>
       `;
@@ -141,7 +144,10 @@ const displayBoard = (refresh = true) => {
     else if(boards[i].status == "in-progress"){
       inprogressBoard.querySelector('.item-container').innerHTML += `
       <div class="board-card" draggable="true" data-id = "kan-${boards[i].id}">
+             <div class = "card-heading">
               <h3>${boards[i].name}</h3>
+              <button class = "board-card-del" data-id = "kan-${boards[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
               <h4>${boards[i].priority}</h4>
             </div>
       `;
@@ -149,7 +155,10 @@ const displayBoard = (refresh = true) => {
     else if(boards[i].status == "done"){
       doneBoard.querySelector('.item-container').innerHTML += `
       <div class="board-card" draggable="true" data-id = "kan-${boards[i].id}">
+              <div class = "card-heading">
               <h3>${boards[i].name}</h3>
+              <button class = "board-card-del" data-id = "kan-${boards[i].id}"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash preview-icon"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>
+              </div>
               <h4>${boards[i].priority}</h4>
             </div>
       `;
@@ -190,6 +199,34 @@ document.querySelector('#board-add-btn').addEventListener('click', async(e) => {
       
       document.querySelector('.add-to-board form').reset();
       document.querySelector('.add-to-board').classList.remove('show-display');
+});
+
+// Delete Item
+document.querySelector('#kanban-board').addEventListener('click', async(e) => {
+  const btn = e.target.closest('.board-card-del');
+  btn.closest('.board-card').remove();
+
+  if(!btn) return;
+
+  const id = Number(btn.dataset.id.replace("kan-", ""));
+
+  try{
+    const response = await fetch(
+      `/board/delete/${id}`,
+      {
+        method: 'DELETE'
+      }
+    );
+
+    const data = await response.json();
+    if(!response.ok){
+      console.error(data.message || 'Something Went Wrong');
+      throw new Error(data.message || 'Something Went Wrong');
+    }
+
+  }catch(err){
+     console.error(err);
+  }
 });
 
 displayBoard();
