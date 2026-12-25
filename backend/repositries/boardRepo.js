@@ -57,8 +57,25 @@ const remvItem = (
   );
 };
 
+
+const changeStatus = (id, newStatus, callback) => {
+  const sql = `
+  UPDATE kanban
+  SET status = ?
+  WHERE id = ?
+  `;
+
+  db.query(
+    sql,
+    [newStatus, id],
+    (err, result) => {
+      callback(err, result);
+    }
+  );
+};
 module.exports = {
   getAllItems,
   insertItem,
   remvItem,
+  changeStatus,
 };

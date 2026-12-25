@@ -1,10 +1,21 @@
 // Dragable 
 const kanbanBoard = document.querySelector('#kanban-board');
 
+let cardId = null;
+let initialBoardId = null;
+let destinationBoardId = null;
+
 // Drag Start
 kanbanBoard.addEventListener('dragstart', (e) => {
   if (e.target.classList.contains('board-card')) {
+
     e.target.classList.add('dragging');
+
+    // Get card ID
+    cardId = e.target.dataset.id;
+
+    // Get initial parent board ID
+    initialBoardId = e.target.closest('.board-items').id;
   }
 });
 
@@ -37,6 +48,18 @@ document.querySelectorAll('.item-container').forEach((container) => {
     const draggedCard = document.querySelector('.dragging');
 
     if (draggedCard) {
+
+      // Get destination board ID
+      destinationBoardId = container.closest('.board-items').id;
+
+      console.log("Card ID:", cardId);
+      console.log("Initial Board ID:", initialBoardId);
+      console.log("Destination Board ID:", destinationBoardId);
+
+      changeStatus(cardId, initialBoardId, destinationBoardId);
+      
+
+      // Move card
       container.appendChild(draggedCard);
     }
 
@@ -44,6 +67,33 @@ document.querySelectorAll('.item-container').forEach((container) => {
   });
 
 });
+
+const changeStatus = async(cardId, initialBoardId, destinationBoardId) => {
+  if(initialBoardId == destinationBoardId) return;
+
+  try{
+    const id = Number(cardId.replace("kan-", ""));
+    const response = await fetch(
+      `/board/patch/status/${id}`,
+      {
+        method: 'PATCH',
+        headers: {
+          "Content-Type": 'application/json'
+        },
+        body: JSON.stringify({destinationBoardId})
+      }
+    );
+    
+    const data = await response.json();
+    
+    if(!response.ok){
+      console.error(data.message || 'Something Went Wrong');
+      throw new Error(data.message || 'Something Went Wrong');
+    }
+  }catch(err){
+     console.error(err);
+  }
+};
 
 // Get board
 const getBoard = async() => {
@@ -140,6 +190,6 @@ document.querySelector('#board-add-btn').addEventListener('click', async(e) => {
       
       document.querySelector('.add-to-board form').reset();
       document.querySelector('.add-to-board').classList.remove('show-display');
-    });
+});
 
 displayBoard();
