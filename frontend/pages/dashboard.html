@@ -68,13 +68,12 @@
       <div class="profile-container">
 
         <div class="inner-profile-container">
-          name
           <button>setting</button>
           <button>help</button>
           <button>logout</button>
         </div>
         <button id="profile-btn">
-        <div class="profile-logo">P</div>
+        <div class="profile-logo">*</div>
         <div class="btn-title">Profile</div>
         </button>
       </div>
@@ -221,9 +220,13 @@
     });
     document.querySelector('#kanban-board').classList.remove('rmv-display');
 
+    // side bar functionality
     document.querySelector('#use-it').addEventListener('click', () => {
       document.querySelector('header').classList.toggle('sided-bar');
-      document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
+      const header = document.querySelector('header');
+      if (header.classList.contains('sided-bar')) {
+        document.querySelector('.inner-profile-container').classList.add('hidden-inner-profile-container');
+      }
       document.querySelectorAll('.btn-title').forEach((element) => {
         element.classList.toggle('sided-btn');
       });
@@ -231,6 +234,10 @@
 
     // Profile button working
     document.querySelector('#profile-btn').addEventListener('click', () => {
+      const header = document.querySelector('header');
+      if (header.classList.contains('sided-bar')) {
+        return;
+    }
       document.querySelector('.inner-profile-container').classList.toggle('hidden-inner-profile-container');
     });
 

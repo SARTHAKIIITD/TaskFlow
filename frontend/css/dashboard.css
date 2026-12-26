@@ -73,8 +73,17 @@ li button:hover{
 .inner-profile-container{
   flex-direction: column;
   border-radius: 7px;
+  gap: var(--spacing-sm);
 }
 
+.inner-profile-container button{
+  background-color: transparent;
+  height: 25px;
+}
+
+.inner-profile-container button:hover{
+  background-color: var(--hover-btn-color);
+}
 .hidden-inner-profile-container{
   display: none;
 }
