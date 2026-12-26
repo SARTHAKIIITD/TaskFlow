@@ -70,7 +70,7 @@
         <div class="inner-profile-container">
           <button>setting</button>
           <button>help</button>
-          <button>logout</button>
+          <button id="logout-btn">logout</button>
         </div>
         <button id="profile-btn">
         <div class="profile-logo">*</div>
@@ -197,7 +197,6 @@
         <!-- Add New Element to the List Form -->
         <div class="add-to-list">
           <h3>Add New Item</h3>
-
           <!-- Form -->
           <form>
             <input type="text" id="list-item-name" placeholder="Enter new todo">
@@ -294,6 +293,11 @@
       e.preventDefault();
       document.querySelector('.add-to-list form').reset();
       document.querySelector('.add-to-list').classList.remove('show-display');
+    });
+
+    document.querySelector('#logout-btn').addEventListener('click', () => {
+      localStorage.clear();
+      window.location.href = "/";
     });
   </script>
 
