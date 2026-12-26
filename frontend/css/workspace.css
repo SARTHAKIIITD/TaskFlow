@@ -94,7 +94,7 @@ section{
   border: 2px dashed #9370db;
 }
 
-.add-to-board{
+/* .add-to-board{
   display: none;
   position: absolute;
   top: 30%;
@@ -110,8 +110,133 @@ section{
   display: flex;
   flex-direction: column;
   align-items: center;
+} */
+
+
+.add-to-board {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+    padding: 28px;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    background-color: #FFFFFF;
+    color: #222222;
+
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
 }
 
+.add-to-board h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 22px;
+    text-align: center;
+}
+
+.add-to-board form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.add-to-board form > input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+
+    border: 1px solid #D1D5DB;
+    border-radius: 7px;
+
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.add-to-board form > input[type="text"]:focus {
+    border-color: #6366F1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.add-to-board h4 {
+    margin: 4px 0 -5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.priority {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.priority label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 7px;
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s, border 0.2s;
+}
+
+.priority label:hover {
+    background-color: #F9FAFB;
+    border-color: #A5B4FC;
+}
+
+.priority input {
+    accent-color: #6366F1;
+    cursor: pointer;
+}
+
+.add-frm-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.add-frm-btns button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#board-add-btn {
+    background-color: #4F46E5;
+    color: white;
+}
+
+#board-add-btn:hover {
+    background-color: #4338CA;
+}
+
+#board-cancel-btn {
+    background-color: #F3F4F6;
+    color: #374151;
+}
+
+#board-cancel-btn:hover {
+    background-color: #E5E7EB;
+}
 
 /* ===========todo list============= */
 #todo-list{
@@ -163,7 +288,7 @@ section{
   gap: var(--spacing-xs);
 }
 
-.add-to-list{
+/* .add-to-list{
   display: none;
   position: absolute;
   top: 30%;
@@ -179,6 +304,112 @@ section{
   display: flex;
   flex-direction: column;
   align-items: center;
+} */
+
+.add-to-list {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 350px;
+    padding: 28px;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    background-color: var(--sidebar-color);
+    color: var(--primary-color);
+
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+}
+
+.add-to-list h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 22px;
+    text-align: center;
+}
+
+.add-to-list form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.add-to-list form > input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+
+    border: 1px solid var(--input-border-color);
+    border-radius: 7px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.add-to-list form > input[type="text"]:focus {
+    border-color: #6366F1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.add-to-list form > input::placeholder {
+    color: var(--tertiary-color);
+}
+
+.add-to-list .add-frm-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.add-to-list .add-frm-btns button {
+    flex: 1;
+    padding: 11px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#list-add-item-btn {
+    background-color: #4F46E5;
+    color: #FFFFFF;
+}
+
+#list-add-item-btn:hover {
+    background-color: #4338CA;
+}
+
+#list-cancel-btn {
+    background-color: var(--hover-btn-color);
+    color: var(--primary-color);
+}
+
+#list-cancel-btn:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+    .add-to-list {
+        width: calc(100% - 48px);
+        padding: 22px;
+    }
 }
 
 .show-display{

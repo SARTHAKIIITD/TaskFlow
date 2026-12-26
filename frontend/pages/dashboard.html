@@ -232,6 +232,8 @@
       });
     });
 
+    const toggle = document.getElementById("dark-btn");
+
     // Profile button working
     document.querySelector('#profile-btn').addEventListener('click', () => {
       const header = document.querySelector('header');
@@ -265,8 +267,6 @@
     document.querySelector('#add-kanban-btn').addEventListener('click', () => {
       document.querySelector('.add-to-board').classList.add('show-display');
     });
-
-    
 
     // Cancel Button
     document.querySelector('#board-cancel-btn').addEventListener('click', (e) => {
